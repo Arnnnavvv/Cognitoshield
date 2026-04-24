@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CognitoShield Reports</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/cyberpunk-theme.css" />
+    <script src="/vendor/chart.js/chart.umd.js" defer></script>
+  </head>
+  <body data-page="reports">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <div class="brand">
+            <div class="brand-mark">CS</div>
+            <div class="brand-copy">
+              <strong>CognitoShield</strong>
+              <span>Insider Threat Detection</span>
+            </div>
+          </div>
+          <button class="sidebar-close" data-sidebar-close type="button" aria-label="Close sidebar">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <nav class="nav">
+          <a class="nav-link" href="/dashboard.html" data-nav="dashboard">
+            <span class="nav-icon" aria-hidden="true">DB</span>
+            <span class="nav-text">Dashboard</span>
+          </a>
+          <a class="nav-link" href="/activity.html" data-nav="activity">
+            <span class="nav-icon" aria-hidden="true">UA</span>
+            <span class="nav-text">User Activity</span>
+          </a>
+          <a class="nav-link" href="/alerts.html" data-nav="alerts">
+            <span class="nav-icon" aria-hidden="true">AL</span>
+            <span class="nav-text">Alerts</span>
+          </a>
+          <a class="nav-link" href="/reports.html" data-nav="reports">
+            <span class="nav-icon" aria-hidden="true">RP</span>
+            <span class="nav-text">Reports</span>
+          </a>
+        </nav>
+        <div class="sidebar-foot">
+          <span class="eyebrow">Reporting Window</span>
+          <p class="muted" style="margin: 12px 0 0;">
+            Generate downloadable summaries and simulate admin workflows from one control panel.
+          </p>
+        </div>
+      </aside>
+
+      <button class="sidebar-backdrop" data-sidebar-close type="button" aria-label="Close sidebar"></button>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-meta">
+            <div class="inline-actions">
+              <button
+                class="menu-toggle sidebar-toggle"
+                data-menu-toggle
+                data-sidebar-toggle
+                type="button"
+                aria-label="Toggle sidebar"
+              ></button>
+              <span class="eyebrow">Reporting</span>
+            </div>
+            <h1 class="page-title" data-page-title></h1>
+            <p class="hero-copy" data-page-subtitle></p>
+          </div>
+          <div class="topbar-actions">
+            <span class="live-pill" data-live-badge>Live monitoring</span>
+            <a class="tag" href="/alerts.html" data-alert-count>0 open alerts</a>
+            <button class="theme-toggle icon-toggle" data-theme-toggle type="button" aria-label="Toggle theme"></button>
+            <button class="btn-ghost" data-logout type="button">Logout</button>
+          </div>
+        </header>
+
+        <section class="reports-grid">
+          <div class="report-stack">
+            <article class="report-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="section-title">Executive Summary</h2>
+                  <p class="muted">Snapshot of current insider risk posture and concentration.</p>
+                </div>
+                <div class="button-row">
+                  <button class="btn" id="exportCsvButton" type="button">Export CSV</button>
+                  <button class="btn-secondary" id="exportPdfButton" type="button">Export PDF</button>
+                </div>
+              </div>
+              <div class="summary-grid">
+                <div class="summary-item">
+                  <span class="card-label">Monitored users</span>
+                  <div class="card-value" id="reportUsersMetric">0</div>
+                  <span class="muted">Accounts included in this report.</span>
+                </div>
+                <div class="summary-item">
+                  <span class="card-label">Suspicious events</span>
+                  <div class="card-value" id="reportSuspiciousMetric">0</div>
+                  <span class="muted">Events above normal behavior thresholds.</span>
+                </div>
+                <div class="summary-item">
+                  <span class="card-label">Top user risk</span>
+                  <div class="card-value" id="reportTopRiskMetric">0</div>
+                  <span class="muted">Highest cumulative alert score by user.</span>
+                </div>
+              </div>
+              <div id="executiveSummary" class="login-hint" style="margin-top: 18px;"></div>
+            </article>
+
+            <article class="report-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="section-title">User Risk Leaderboard</h2>
+                  <p class="muted">Ranked by cumulative anomaly score across the alert queue.</p>
+                </div>
+              </div>
+              <div class="report-list" id="riskLeaderboard"></div>
+            </article>
+
+            <article class="table-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="section-title">Threat Report Table</h2>
+                  <p class="muted">Detailed view designed for export and audit review.</p>
+                </div>
+              </div>
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Alerts</th>
+                      <th>Avg score</th>
+                      <th>Highest level</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reportTableBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <div class="report-stack">
+            <article class="chart-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="section-title">Risk Distribution</h2>
+                  <p class="muted">Threat exposure by user across the current queue.</p>
+                </div>
+                <span class="tag">Bar chart</span>
+              </div>
+              <canvas id="riskChart"></canvas>
+            </article>
+
+            <article class="report-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="section-title">Admin Panel</h2>
+                  <p class="muted">Launch workflows to demonstrate escalation and ML readiness.</p>
+                </div>
+              </div>
+              <div class="button-row">
+                <button class="btn" id="simulateIncidentButton" type="button">Simulate High-Risk Event</button>
+                <button class="btn-ghost" id="mlPingButton" type="button">Ping ML Placeholder</button>
+              </div>
+              <div id="adminPanelStatus" class="empty-state" style="margin-top: 16px;">
+                No admin action has been triggered yet.
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/js/reports.js"></script>
+  </body>
+</html>

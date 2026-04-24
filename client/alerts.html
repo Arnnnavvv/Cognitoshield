@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CognitoShield Alerts</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/cyberpunk-theme.css" />
+    <script src="/vendor/chart.js/chart.umd.js" defer></script>
+  </head>
+  <body data-page="alerts">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <div class="brand">
+            <div class="brand-mark">CS</div>
+            <div class="brand-copy">
+              <strong>CognitoShield</strong>
+              <span>Insider Threat Detection</span>
+            </div>
+          </div>
+          <button class="sidebar-close" data-sidebar-close type="button" aria-label="Close sidebar">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <nav class="nav">
+          <a class="nav-link" href="/dashboard.html" data-nav="dashboard">
+            <span class="nav-icon" aria-hidden="true">DB</span>
+            <span class="nav-text">Dashboard</span>
+          </a>
+          <a class="nav-link" href="/activity.html" data-nav="activity">
+            <span class="nav-icon" aria-hidden="true">UA</span>
+            <span class="nav-text">User Activity</span>
+          </a>
+          <a class="nav-link" href="/alerts.html" data-nav="alerts">
+            <span class="nav-icon" aria-hidden="true">AL</span>
+            <span class="nav-text">Alerts</span>
+          </a>
+          <a class="nav-link" href="/reports.html" data-nav="reports">
+            <span class="nav-icon" aria-hidden="true">RP</span>
+            <span class="nav-text">Reports</span>
+          </a>
+        </nav>
+        <div class="sidebar-foot">
+          <span class="eyebrow">Escalation Guide</span>
+          <p class="muted" style="margin: 12px 0 0;">
+            Prioritize off-hours access from unknown devices with large transfer spikes for immediate review.
+          </p>
+        </div>
+      </aside>
+
+      <button class="sidebar-backdrop" data-sidebar-close type="button" aria-label="Close sidebar"></button>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-meta">
+            <div class="inline-actions">
+              <button
+                class="menu-toggle sidebar-toggle"
+                data-menu-toggle
+                data-sidebar-toggle
+                type="button"
+                aria-label="Toggle sidebar"
+              ></button>
+              <span class="eyebrow">Alert Queue</span>
+            </div>
+            <h1 class="page-title" data-page-title></h1>
+            <p class="hero-copy" data-page-subtitle></p>
+          </div>
+          <div class="topbar-actions">
+            <span class="live-pill" data-live-badge>Live monitoring</span>
+            <span class="tag" data-alert-count>0 open alerts</span>
+            <button class="theme-toggle icon-toggle" data-theme-toggle type="button" aria-label="Toggle theme"></button>
+            <button class="btn-ghost" data-logout type="button">Logout</button>
+          </div>
+        </header>
+
+        <section class="alerts-grid">
+          <article class="report-stack">
+            <div class="summary-grid">
+              <div class="summary-item">
+                <span class="card-label">Open alerts</span>
+                <div class="card-value" id="openAlertsMetric">0</div>
+                <span class="muted">Current unresolved entries.</span>
+              </div>
+              <div class="summary-item">
+                <span class="card-label">High risk</span>
+                <div class="card-value" id="highRiskMetric">0</div>
+                <span class="muted">Immediate containment candidates.</span>
+              </div>
+              <div class="summary-item">
+                <span class="card-label">Avg anomaly</span>
+                <div class="card-value" id="avgScoreMetric">0</div>
+                <span class="muted">Average alert score in the queue.</span>
+              </div>
+            </div>
+
+            <article class="alert-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="section-title">Filter Alert Queue</h2>
+                  <p class="muted">Switch between severity levels without leaving the page.</p>
+                </div>
+                <div class="pill-row">
+                  <button class="btn-ghost" data-level-filter="" type="button">All</button>
+                  <button class="btn-ghost" data-level-filter="Suspicious" type="button">Suspicious</button>
+                  <button class="btn-ghost" data-level-filter="High Risk" type="button">High Risk</button>
+                </div>
+              </div>
+              <div class="alert-list" id="alertList"></div>
+            </article>
+          </article>
+
+          <article class="report-stack">
+            <article class="chart-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="section-title">Alert Severity Distribution</h2>
+                  <p class="muted">Quick breakdown of the active alert queue.</p>
+                </div>
+                <span class="tag">Severity chart</span>
+              </div>
+              <canvas id="alertsChart"></canvas>
+            </article>
+
+            <article class="report-card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Live Attack Detection</h2>
+                  <p class="muted">Realtime suspicious and high-risk events from the streaming detector.</p>
+                </div>
+                <span class="tag">Streaming</span>
+              </div>
+              <div class="alert-list" id="liveAttackFeed"></div>
+            </article>
+
+            <article class="report-card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Auto-Blocked Users</h2>
+                  <p class="muted">Accounts contained automatically after crossing the live threshold.</p>
+                </div>
+                <span class="tag" id="autoBlockStatus">Threshold 85+</span>
+              </div>
+              <div class="mini-list" id="blockedUsersList"></div>
+            </article>
+
+            <article class="report-card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Response Checklist</h2>
+                  <p class="muted">Use this sequence when triaging insider threat signals.</p>
+                </div>
+              </div>
+              <div class="signal-list">
+                <div class="signal-item"><strong>1.</strong><span>Verify login hour, geo context, and device ownership.</span></div>
+                <div class="signal-item"><strong>2.</strong><span>Inspect sensitive file access and confirm business justification.</span></div>
+                <div class="signal-item"><strong>3.</strong><span>Review transfer size and destination before containment.</span></div>
+                <div class="signal-item"><strong>4.</strong><span>Escalate high-risk events to incident response and legal if needed.</span></div>
+              </div>
+            </article>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/js/alerts.js"></script>
+  </body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CognitoShield User Activity</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/cyberpunk-theme.css" />
+  </head>
+  <body data-page="activity">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <div class="brand">
+            <div class="brand-mark">CS</div>
+            <div class="brand-copy">
+              <strong>CognitoShield</strong>
+              <span>Insider Threat Detection</span>
+            </div>
+          </div>
+          <button class="sidebar-close" data-sidebar-close type="button" aria-label="Close sidebar">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <nav class="nav">
+          <a class="nav-link" href="/dashboard.html" data-nav="dashboard">
+            <span class="nav-icon" aria-hidden="true">DB</span>
+            <span class="nav-text">Dashboard</span>
+          </a>
+          <a class="nav-link" href="/activity.html" data-nav="activity">
+            <span class="nav-icon" aria-hidden="true">UA</span>
+            <span class="nav-text">User Activity</span>
+          </a>
+          <a class="nav-link" href="/alerts.html" data-nav="alerts">
+            <span class="nav-icon" aria-hidden="true">AL</span>
+            <span class="nav-text">Alerts</span>
+          </a>
+          <a class="nav-link" href="/reports.html" data-nav="reports">
+            <span class="nav-icon" aria-hidden="true">RP</span>
+            <span class="nav-text">Reports</span>
+          </a>
+        </nav>
+        <div class="sidebar-foot">
+          <span class="eyebrow">Session</span>
+          <h3 style="margin-bottom: 8px;" data-user-name>Analyst</h3>
+          <p class="muted" style="margin: 0;" data-user-email>security@company.com</p>
+        </div>
+      </aside>
+
+      <button class="sidebar-backdrop" data-sidebar-close type="button" aria-label="Close sidebar"></button>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-meta">
+            <div class="inline-actions">
+              <button
+                class="menu-toggle sidebar-toggle"
+                data-menu-toggle
+                data-sidebar-toggle
+                type="button"
+                aria-label="Toggle sidebar"
+              ></button>
+              <span class="eyebrow">Event Analysis</span>
+            </div>
+            <h1 class="page-title" data-page-title></h1>
+            <p class="hero-copy" data-page-subtitle></p>
+          </div>
+          <div class="topbar-actions">
+            <span class="live-pill" data-live-badge>Live monitoring</span>
+            <span class="tag" data-alert-count>0 open alerts</span>
+            <button class="theme-toggle icon-toggle" data-theme-toggle type="button" aria-label="Toggle theme"></button>
+            <button class="btn-ghost" data-logout type="button">Logout</button>
+          </div>
+        </header>
+
+        <section class="activity-grid">
+          <article class="table-card">
+            <div class="table-head">
+              <div>
+                <h2 class="section-title">User Activity Feed</h2>
+                <p class="muted">Search across users, devices, and accessed files.</p>
+              </div>
+              <div class="pill-row">
+                <span class="tag" id="activityCount">0 records</span>
+                <span class="tag" id="highRiskCount">0 high-risk</span>
+              </div>
+            </div>
+
+            <div class="toolbar-row">
+              <div class="input-grid">
+                <div class="field">
+                  <label for="searchInput">Search users or files</label>
+                  <div class="input-shell">
+                    <input
+                      id="searchInput"
+                      type="text"
+                      list="feedFileSuggestions"
+                      autocomplete="off"
+                      placeholder="Search by user, email, or file..."
+                    />
+                    <button
+                      class="input-clear hidden"
+                      id="clearSearchInput"
+                      type="button"
+                      aria-label="Clear file search"
+                      title="Clear search"
+                    >
+                      ×
+                    </button>
+                  </div>
+                  <datalist id="feedFileSuggestions">
+                    <option value="customer-vault-export.csv"></option>
+                    <option value="employee-records.xlsx"></option>
+                    <option value="financial-report-q4.pdf"></option>
+                    <option value="confidential-data.zip"></option>
+                    <option value="internal-audit.docx"></option>
+                    <option value="source-code-backup.zip"></option>
+                    <option value="payroll-summary.xlsx"></option>
+                    <option value="client-contracts.pdf"></option>
+                    <option value="project-roadmap.pptx"></option>
+                    <option value="database-dump.sql"></option>
+                    <option value="meeting-notes.docx"></option>
+                  </datalist>
+                </div>
+                <div class="field">
+                  <label for="deviceInput">Filter device</label>
+                  <div class="input-shell">
+                    <input
+                      id="deviceInput"
+                      type="text"
+                      list="feedDeviceSuggestions"
+                      autocomplete="off"
+                      placeholder="Filter by device name..."
+                    />
+                    <button
+                      class="input-clear hidden"
+                      id="clearDeviceInput"
+                      type="button"
+                      aria-label="Clear device filter"
+                      title="Clear device filter"
+                    >
+                      ×
+                    </button>
+                  </div>
+                  <datalist id="feedDeviceSuggestions">
+                    <option value="Office-PC-01"></option>
+                    <option value="Office-PC-02"></option>
+                    <option value="Work-Laptop"></option>
+                    <option value="Secure-Server"></option>
+                    <option value="VPN-Remote"></option>
+                    <option value="Personal-MacBook"></option>
+                    <option value="Personal-Windows-PC"></option>
+                    <option value="Unknown-Device"></option>
+                    <option value="Admin-Terminal"></option>
+                    <option value="Remote-Desktop-Node"></option>
+                  </datalist>
+                </div>
+              </div>
+
+              <div class="smart-filter-panel">
+                <div class="smart-filter-head">
+                  <div>
+                    <strong>Smart Feed Suggestions</strong>
+                    <div class="table-subtext">Filters adapt to the selected file pattern.</div>
+                  </div>
+                  <span class="assist-tag neutral" id="feedRiskHint">General monitoring</span>
+                </div>
+
+                <div class="smart-grid">
+                  <div class="field smart-field">
+                    <label for="feedLoginTimePreset">Recent login time</label>
+                    <div class="select-wrap">
+                      <select id="feedLoginTimePreset"></select>
+                    </div>
+                  </div>
+
+                  <div class="field smart-field">
+                    <label for="feedTransferRangePreset">Transfer range</label>
+                    <div class="select-wrap">
+                      <select id="feedTransferRangePreset"></select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-assist compact feed-assist-row">
+                  <span class="assist-copy" id="feedSuggestionCopy">
+                    Select or type a file to see related access patterns.
+                  </span>
+                  <span class="assist-tag neutral" id="feedDeviceHint">Managed device</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Login Time</th>
+                    <th>File Accessed</th>
+                    <th>Transfer</th>
+                    <th>Device</th>
+                    <th>Risk</th>
+                  </tr>
+                </thead>
+                <tbody id="activityTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <div class="report-stack">
+            <article class="activity-form">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Run Threat Detection</h2>
+                  <p class="muted">Simulate a new event and score it instantly.</p>
+                </div>
+              </div>
+
+              <form id="detectForm" class="stack-form">
+                <div class="field">
+                  <label for="userSelect">User</label>
+                  <div class="select-wrap">
+                    <select id="userSelect" name="user_id" required></select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="loginTime">Login time</label>
+                  <input id="loginTime" name="login_time" type="datetime-local" required />
+                </div>
+                <div class="field">
+                  <label for="fileAccessed">File accessed</label>
+                  <input
+                    id="fileAccessed"
+                    name="file_accessed"
+                    type="text"
+                    list="fileAccessSuggestions"
+                    autocomplete="off"
+                    placeholder="customer-vault-export.csv"
+                    required
+                  />
+                  <datalist id="fileAccessSuggestions">
+                    <option value="customer-vault-export.csv"></option>
+                    <option value="employee-records.xlsx"></option>
+                    <option value="financial-report-q4.pdf"></option>
+                    <option value="confidential-data.zip"></option>
+                    <option value="internal-audit.docx"></option>
+                    <option value="source-code-backup.zip"></option>
+                    <option value="payroll-summary.xlsx"></option>
+                    <option value="client-contracts.pdf"></option>
+                    <option value="project-roadmap.pptx"></option>
+                    <option value="database-dump.sql"></option>
+                  </datalist>
+                  <div class="field-assist">
+                    <span class="assist-copy">Pick a known asset or type a custom filename.</span>
+                    <span class="assist-tag neutral" id="fileRiskHint">General asset</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="dataTransfer">Data transfer (MB)</label>
+                  <input
+                    id="dataTransfer"
+                    name="data_transfer"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="6200"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="device">Device</label>
+                  <input
+                    id="device"
+                    name="device"
+                    type="text"
+                    list="deviceSuggestions"
+                    autocomplete="off"
+                    placeholder="Personal-MacBook"
+                    required
+                  />
+                  <datalist id="deviceSuggestions">
+                    <option value="Office-PC-01"></option>
+                    <option value="Office-PC-02"></option>
+                    <option value="Work-Laptop"></option>
+                    <option value="Secure-Server"></option>
+                    <option value="VPN-Remote"></option>
+                    <option value="Personal-MacBook"></option>
+                    <option value="Personal-Windows-PC"></option>
+                    <option value="Unknown-Device"></option>
+                    <option value="Admin-Terminal"></option>
+                    <option value="Remote-Desktop-Node"></option>
+                  </datalist>
+                  <div class="field-assist">
+                    <span class="assist-copy">Choose a managed endpoint or enter a new device label.</span>
+                    <span class="assist-tag neutral" id="deviceRiskHint">Managed device</span>
+                  </div>
+                </div>
+                <button class="btn" type="submit">Detect Threat</button>
+              </form>
+
+              <div id="detectResult" class="empty-state">No simulation has been run yet.</div>
+            </article>
+
+            <article class="report-card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Searchable User Directory</h2>
+                  <p class="muted">Quick reference for monitored identities.</p>
+                </div>
+              </div>
+              <div class="mini-list" id="userDirectory"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/js/activity.js"></script>
+  </body>
+</html>

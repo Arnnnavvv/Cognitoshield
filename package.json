@@ -1,0 +1,16 @@
+{
+  "name": "cognitoshield-insider-threat-detection-system",
+  "version": "1.0.0",
+  "description": "Full-stack insider threat detection demo with a static frontend, Express backend, and MySQL-ready data layer.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "dotenv": "^17.3.1",
+    "express": "^4.21.2",
+    "mysql2": "^3.14.0"
+  }
+}

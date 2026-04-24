@@ -1,0 +1,231 @@
+/* =======================================
+   CognitoShield — Cyberpunk Inside Theme
+   Applied ONLY in Dark Mode
+   ======================================= */
+
+body[data-theme="dark"] {
+  --bg: #050505;
+  --bg-alt: #0a0a0a;
+  --surface: rgba(15, 15, 15, 0.85);
+  --surface-strong: #0f0f0f;
+  --surface-soft: rgba(255, 255, 255, 0.03);
+
+  --text: #ffffff;
+  --muted: #94a3b8;
+  --border: rgba(255, 62, 62, 0.1);
+
+  --primary: #ff3e3e;
+  --primary-strong: #e21f4c;
+  --accent: #0ea5e9;
+
+  --danger: #ff3e3e;
+  --warning: #f59e0b;
+  --success: #10b981;
+
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Global Overrides for Dark Mode */
+body[data-theme="dark"] {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+body[data-theme="dark"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 62, 62, 0.1) 0%, transparent 70%) !important;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body[data-theme="dark"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.05) 0%, transparent 70%) !important;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* App Shell & Sidebar */
+body[data-theme="dark"] .app-shell {
+  background: var(--bg);
+}
+
+body[data-theme="dark"] .sidebar {
+  background: #0a0a0a !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+body[data-theme="dark"] .sidebar-head {
+  border-bottom: 1px solid var(--border) !important;
+}
+
+body[data-theme="dark"] .brand-mark {
+  background: var(--primary) !important;
+  color: #000 !important;
+  box-shadow: 0 0 15px rgba(255, 62, 62, 0.3) !important;
+}
+
+body[data-theme="dark"] .nav-link {
+  color: var(--muted) !important;
+}
+
+body[data-theme="dark"] .nav-link:hover, 
+body[data-theme="dark"] .nav-link.active {
+  background: rgba(255, 62, 62, 0.05) !important;
+  color: var(--primary) !important;
+}
+
+body[data-theme="dark"] .nav-link.active::before {
+  background: var(--primary) !important;
+  box-shadow: 0 0 10px var(--primary) !important;
+}
+
+/* Topbar */
+body[data-theme="dark"] .topbar {
+  background: rgba(5, 5, 5, 0.8) !important;
+  backdrop-filter: blur(10px) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+body[data-theme="dark"] .live-pill {
+  background: rgba(16, 185, 129, 0.1) !important;
+  color: #10b981 !important;
+  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Cards & Panels */
+body[data-theme="dark"] .card, 
+body[data-theme="dark"] .panel, 
+body[data-theme="dark"] .chart-card, 
+body[data-theme="dark"] .table-card, 
+body[data-theme="dark"] .activity-form, 
+body[data-theme="dark"] .alert-card, 
+body[data-theme="dark"] .report-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+body[data-theme="dark"] .card-label {
+  color: var(--muted) !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+  letter-spacing: 1px !important;
+}
+
+body[data-theme="dark"] .card-value {
+  color: var(--text) !important;
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 700 !important;
+}
+
+/* Inputs */
+body[data-theme="dark"] input, 
+body[data-theme="dark"] select, 
+body[data-theme="dark"] textarea {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--border) !important;
+  color: #fff !important;
+}
+
+body[data-theme="dark"] input:focus, 
+body[data-theme="dark"] select:focus, 
+body[data-theme="dark"] textarea:focus {
+  border-color: var(--primary) !important;
+  background: rgba(255, 62, 62, 0.05) !important;
+}
+
+/* Buttons */
+body[data-theme="dark"] .btn {
+  background: var(--primary) !important;
+  color: #000 !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px !important;
+  border: none !important;
+}
+
+body[data-theme="dark"] .btn:hover {
+  background: #ff5e5e !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 25px rgba(255, 62, 62, 0.3) !important;
+}
+
+body[data-theme="dark"] .btn-ghost {
+  color: var(--muted) !important;
+}
+
+body[data-theme="dark"] .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #fff !important;
+}
+
+/* Tables */
+body[data-theme="dark"] table th {
+  background: rgba(255, 62, 62, 0.05) !important;
+  color: var(--muted) !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+body[data-theme="dark"] table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
+}
+
+body[data-theme="dark"] tr:hover td {
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Threat Indicator */
+body[data-theme="dark"] .threat-indicator {
+  background: linear-gradient(135deg, rgba(255, 62, 62, 0.1), transparent) !important;
+  border: 1px solid var(--border) !important;
+}
+
+body[data-theme="dark"] .threat-score {
+  color: var(--primary) !important;
+}
+
+body[data-theme="dark"] .threat-meter {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+body[data-theme="dark"] .threat-fill {
+  background: var(--primary) !important;
+  box-shadow: 0 0 15px var(--primary) !important;
+}
+
+/* Titles */
+body[data-theme="dark"] .section-title {
+  color: var(--text) !important;
+}
+
+body[data-theme="dark"] .page-title {
+  font-family: 'Playfair Display', serif !important;
+  font-style: italic !important;
+}
+
+/* Sidebar Footer */
+body[data-theme="dark"] .sidebar-foot {
+  background: rgba(255, 62, 62, 0.02) !important;
+  border-top: 1px solid var(--border) !important;
+}
+
+/* Custom Scrollbar */
+body[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+body[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+body[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}

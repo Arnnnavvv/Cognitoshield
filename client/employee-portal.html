@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corporate Intranet - Employee Portal</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      color: #333;
+    }
+
+    .header {
+      background: #004b87;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .user-info {
+      font-size: 0.9rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      display: flex;
+      gap: 20px;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-link {
+      display: block;
+      padding: 10px;
+      color: #004b87;
+      text-decoration: none;
+      margin-bottom: 5px;
+      border-radius: 4px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: #e6f0fa;
+    }
+
+    .main {
+      flex: 1;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+
+    .file-list {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    .file-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+      align-items: center;
+    }
+
+    .file-item:last-child {
+      border-bottom: none;
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .file-icon {
+      width: 40px;
+      height: 40px;
+      background: #e6f0fa;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #004b87;
+      font-weight: bold;
+    }
+
+    .file-name {
+      font-weight: 600;
+    }
+
+    .file-meta {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .btn {
+      background: #004b87;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: #003666;
+    }
+
+    .btn.danger {
+      background: #d32f2f;
+    }
+
+    .btn.danger:hover {
+      background: #b71c1c;
+    }
+
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      background: rgba(211, 47, 47, 0.95);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    #lockScreen.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lock-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    .lock-title {
+      font-size: 2.5rem;
+      margin: 0;
+    }
+
+    .lock-text {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    .dummy-view {
+      display: none;
+    }
+
+    .dummy-view.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h1>GlobalTech Intranet</h1>
+    <div class="user-info">
+      Logged in as:
+      <select id="userSelector"
+        style="background: #003666; color: white; border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; padding: 4px 8px; font-weight: bold; margin-left: 5px; outline: none;">
+        <option value="elena">Elena Torres | Marketing Dept.</option>
+        <option value="arjun">Arjun Shah | Engineering Dept.</option>
+        <option value="marcus">Marcus Reed | Finance Dept.</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="sidebar">
+      <a href="#" class="nav-link" data-target="view-home">Home</a>
+      <a href="#" class="nav-link" data-target="view-announcements">Announcements</a>
+      <a href="#" class="nav-link" data-target="view-hr">HR Portal</a>
+      <a href="#" class="nav-link active" data-target="view-directory">File Directory</a>
+      <a href="#" class="nav-link" data-target="view-it">IT Support</a>
+    </div>
+
+    <div class="main">
+      <!-- File Directory View -->
+      <div id="view-directory" class="dummy-view active">
+        <h2>Restricted File Directory // Level 3 Access</h2>
+        <p style="margin-bottom: 20px; color: #666;">Warning: Accessing these files outside of normal business hours is
+          logged.</p>
+
+        <div class="file-list">
+          <div class="file-item">
+            <div class="file-info">
+              <div class="file-icon">DOC</div>
+              <div>
+                <div class="file-name">Q3_Earnings_Draft.docx</div>
+                <div class="file-meta">Last modified: 2 days ago • 1.2 MB</div>
+              </div>
+            </div>
+            <button class="btn view-btn">View File</button>
+          </div>
+          <div class="file-item">
+            <div class="file-info">
+              <div class="file-icon" style="background:#fff0e6; color:#d84315;">PDF</div>
+              <div>
+                <div class="file-name">Project_Titan_Architecture.pdf</div>
+                <div class="file-meta">Last modified: 1 week ago • 15 MB</div>
+              </div>
+            </div>
+            <button class="btn view-btn">View File</button>
+          </div>
+          <div class="file-item" style="background: #fffafa;">
+            <div class="file-info">
+              <div class="file-icon" style="background:#ffebee; color:#c62828;">CSV</div>
+              <div>
+                <div class="file-name" style="color: #c62828;">Customer_Data_Vault_Export.csv</div>
+                <div class="file-meta">Last modified: Today • 4.2 GB • HIGH SENSITIVITY</div>
+              </div>
+            </div>
+            <button class="btn danger" id="attackBtn">Download All</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dummy Views -->
+      <div id="view-home" class="dummy-view">
+        <h2>Company Homepage</h2>
+        <p>Welcome to the GlobalTech intranet. Please remember to complete your annual cybersecurity training by the end
+          of the month.</p>
+      </div>
+      <div id="view-announcements" class="dummy-view">
+        <h2>Announcements</h2>
+        <p><strong>CEO Update:</strong> Q2 results were fantastic. Town hall meeting scheduled for next Friday at 10 AM.
+        </p>
+      </div>
+      <div id="view-hr" class="dummy-view">
+        <h2>HR Portal</h2>
+        <p>Access your payslips, request PTO, and review your healthcare benefits here.</p>
+      </div>
+      <div id="view-it" class="dummy-view">
+        <h2>IT Support</h2>
+        <p>Having trouble? Submit a ticket to the helpdesk. Current response time: 2 hours.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="lockScreen">
+    <div class="lock-icon">🛑</div>
+    <h1 class="lock-title">ACCESS DENIED</h1>
+    <p class="lock-text">Your session has been terminated by CognitoShield.<br>Unusual behavioral patterns detected.
+      Your device is currently isolated from the corporate network.</p>
+    <p style="margin-top: 30px; font-size: 0.9rem; opacity: 0.8;">Reference ID: CS-BLOCK-99281</p>
+  </div>
+
+  <script>
+    // Navigation Logic
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        // Remove active class from all links and views
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        document.querySelectorAll('.dummy-view').forEach(v => v.classList.remove('active'));
+
+        // Add active class to clicked link and corresponding view
+        e.target.classList.add('active');
+        const targetId = e.target.getAttribute('data-target');
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+
+    // Password prompt for "View File" buttons
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pass = prompt('SECURE DOCUMENT: Please enter your employee encryption password to view this file:');
+        if (pass !== null) {
+          alert('Decryption failed. Invalid password or certificate expired.');
+        }
+      });
+    });
+
+    // Employee Database
+    const employees = {
+      elena: { name: 'Elena Torres', email: 'elena.torres@cognitoshield.io' },
+      arjun: { name: 'Arjun Shah', email: 'arjun.shah@cognitoshield.io' },
+      marcus: { name: 'Marcus Reed', email: 'marcus.reed@cognitoshield.io' }
+    };
+
+    // Attack simulation for "Download All" button
+    document.getElementById('attackBtn').addEventListener('click', () => {
+      const btn = document.getElementById('attackBtn');
+      btn.textContent = 'Downloading...';
+      btn.disabled = true;
+
+      // Get selected user
+      const userKey = document.getElementById('userSelector').value;
+      const attacker = employees[userKey];
+
+      // Broadcast an event using the backend API so it bypasses the file:// origin limits
+      const payload = {
+        id: 'DEMO-' + Date.now(),
+        user_name: attacker.name,
+        email: attacker.email,
+        threat_level: 'High Risk',
+        anomaly_score: 98,
+        timestamp: new Date().toISOString(),
+        blocked: true,
+        reasons: [
+          'Attempted to download Customer_Data_Vault_Export.csv',
+          'Unauthorized data extraction to external desktop'
+        ]
+      };
+      // Send directly to the Express server
+      fetch('http://localhost:3010/api/demo-attack', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(err => console.error("Attack transmission failed:", err));
+
+      // Simulate network lockdown after a short delay
+      setTimeout(() => {
+        document.getElementById('lockScreen').classList.add('active');
+      }, 1500);
+    });
+  </script>
+</body>
+
+</html>

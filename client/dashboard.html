@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CognitoShield Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/cyberpunk-theme.css" />
+    <script src="/vendor/chart.js/chart.umd.js" defer></script>
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <style>
+      #threatGraph { width: 100%; height: 400px; border-radius: 12px; background: rgba(0,0,0,0.2); }
+    </style>
+  </head>
+  <body data-page="dashboard">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <div class="brand">
+            <div class="brand-mark">CS</div>
+            <div class="brand-copy">
+              <strong>CognitoShield</strong>
+              <span>Insider Threat Detection</span>
+            </div>
+          </div>
+          <button class="sidebar-close" data-sidebar-close type="button" aria-label="Close sidebar">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <nav class="nav">
+          <a class="nav-link" href="/dashboard.html" data-nav="dashboard">
+            <span class="nav-icon" aria-hidden="true">DB</span>
+            <span class="nav-text">Dashboard</span>
+          </a>
+          <a class="nav-link" href="/activity.html" data-nav="activity">
+            <span class="nav-icon" aria-hidden="true">UA</span>
+            <span class="nav-text">User Activity</span>
+          </a>
+          <a class="nav-link" href="/alerts.html" data-nav="alerts">
+            <span class="nav-icon" aria-hidden="true">AL</span>
+            <span class="nav-text">Alerts</span>
+          </a>
+          <a class="nav-link" href="/reports.html" data-nav="reports">
+            <span class="nav-icon" aria-hidden="true">RP</span>
+            <span class="nav-text">Reports</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <span class="eyebrow">Detection Rules</span>
+          <h3 style="margin-bottom: 8px;">Behavioral anomaly scoring</h3>
+          <p class="muted" style="margin: 0;">
+            Off-hours access, large transfers, unknown devices, and sensitive file access raise
+            threat severity.
+          </p>
+        </div>
+      </aside>
+
+      <button class="sidebar-backdrop" data-sidebar-close type="button" aria-label="Close sidebar"></button>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-meta">
+            <div class="inline-actions">
+              <button
+                class="menu-toggle sidebar-toggle"
+                data-menu-toggle
+                data-sidebar-toggle
+                type="button"
+                aria-label="Toggle sidebar"
+              ></button>
+              <span class="eyebrow">Security Operations</span>
+            </div>
+            <h1 class="page-title" data-page-title></h1>
+            <p class="hero-copy" data-page-subtitle></p>
+          </div>
+
+          <div class="topbar-actions">
+            <span class="live-pill" data-live-badge>Live monitoring</span>
+            <a class="tag" href="/alerts.html" data-alert-count>0 open alerts</a>
+            <button class="btn" id="mlRunButton" type="button">Run ML</button>
+            <button class="theme-toggle icon-toggle" data-theme-toggle type="button" aria-label="Toggle theme"></button>
+            <button class="btn-ghost" data-logout type="button">Logout</button>
+          </div>
+        </header>
+
+        <section class="stats-grid">
+          <article class="card">
+            <span class="card-label">Total users</span>
+            <div class="card-value" id="totalUsers">0</div>
+            <div class="metric-meta" id="userMeta">Seeded user directory.</div>
+          </article>
+
+          <article class="card">
+            <span class="card-label">Active sessions</span>
+            <div class="card-value" id="activeSessions">0</div>
+            <div class="metric-meta" id="sessionMeta">Users active in the dataset.</div>
+          </article>
+
+          <article class="card">
+            <span class="card-label">Suspicious activities</span>
+            <div class="card-value" id="suspiciousCount">0</div>
+            <div class="metric-meta" id="suspiciousMeta">Events needing review.</div>
+          </article>
+
+          <article class="card">
+            <span class="card-label">Current operator</span>
+            <div class="card-value" data-user-name>Analyst</div>
+            <div class="metric-meta" data-user-email>security@company.com</div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <div id="criticalAlertBanner" style="display:none; background: linear-gradient(135deg, #ff3e3e, #e21f4c); color: #fff; padding: 20px; border-radius: 12px; margin-bottom: 24px; font-weight: 800; font-size: 1.4rem; text-align: center; box-shadow: 0 0 40px rgba(255, 62, 62, 0.8); animation: ai-pulse 1.5s infinite;"></div>
+          <div class="chart-stack">
+            <article class="chart-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="section-title">User Activity Over Time</h2>
+                  <p class="muted">Daily activity volume across monitored events.</p>
+                </div>
+                <span class="tag">Line chart</span>
+              </div>
+              <canvas id="activityLineChart"></canvas>
+            </article>
+
+            <article class="chart-card bar-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="section-title">File Access Frequency</h2>
+                  <p class="muted">Most accessed files and collections that may need tighter controls.</p>
+                </div>
+                <span class="tag">Bar chart</span>
+              </div>
+              <canvas id="fileBarChart"></canvas>
+            </article>
+          </div>
+
+          <div class="content-stack">
+            <article class="threat-indicator">
+              <span class="eyebrow">Threat level indicator</span>
+              <div class="threat-score" id="threatScore">0%</div>
+              <p class="hero-copy" id="threatSummary">
+                No active alerts loaded yet. Threat level will update after data sync.
+              </p>
+              <div class="threat-meter">
+                <div class="threat-fill" id="threatFill" style="width: 0%;"></div>
+              </div>
+            </article>
+
+            <article class="chart-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="section-title">Behavior Breakdown</h2>
+                  <p class="muted">Normal, suspicious, and high-risk activity composition.</p>
+                </div>
+                <span class="tag">Pie chart</span>
+              </div>
+              <canvas id="behaviorPieChart"></canvas>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="section-title">Latest Alerts</h2>
+                  <p class="muted">Newest threat signals from the anomaly engine.</p>
+                </div>
+                <a class="btn-ghost" href="/alerts.html">Open alert console</a>
+              </div>
+              <div class="alert-list" id="latestAlerts"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="intel-grid">
+          <article class="chart-card">
+            <div class="panel-head">
+              <div>
+                <h2 class="section-title">Risk Heatmap</h2>
+                <p class="muted">Where high-risk activity clusters across weekdays and time windows.</p>
+              </div>
+              <span class="tag">Heatmap</span>
+            </div>
+            <div id="riskHeatmap" class="heatmap-grid"></div>
+          </article>
+
+          <article class="report-card">
+            <div class="panel-head">
+              <div>
+                <h2 class="section-title">Active Threat Targets</h2>
+                <p class="muted">Live tracking of users attempting unauthorized downloads.</p>
+              </div>
+              <span class="tag danger">Live Tracking</span>
+            </div>
+            <div class="mini-list" id="activeThreatList">
+              <div class="empty-state">No active download threats detected.</div>
+            </div>
+          </article>
+          <article class="report-card" style="grid-column: 1 / -1;">
+            <div class="panel-head">
+              <div>
+                <h2 class="section-title">Blast Radius Mapping</h2>
+                <p class="muted">Interactive node graph showing lateral movement and compromised assets.</p>
+              </div>
+              <span class="tag danger">Live Telemetry</span>
+            </div>
+            <div id="threatGraph"></div>
+          </article>
+
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/js/dashboard.js"></script>
+  </body>
+</html>
